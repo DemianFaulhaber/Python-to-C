@@ -1,9 +1,10 @@
 
-string = "hello world"
-int = 2
-float = 2.1
-char = 'a'
+palabra = "hello world"
+entero = 2
+flotante = 2.1
+caracter = 'a'
 
-print(string)
+print(palabra)
 print("hola mundo")
-print(int)
+print(entero)
+print(caracter)

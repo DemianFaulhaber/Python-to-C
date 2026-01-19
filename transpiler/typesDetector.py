@@ -20,8 +20,10 @@ class typesDetector:
                 name = asign.targets[0].id if hasattr(asign.targets[0], 'id') else str(asign.targets[0])
                 val = asign.value.value if hasattr(asign.value, 'value') else asign.value
                 
-                
-                assignations.append((name, type(val).__name__, val))
+                if type(val) == str and len(val) == 1:
+                    assignations.append((name, 'char', f"\'{val}\'"))
+                else:
+                    assignations.append((name, type(val).__name__, val))
             except Exception as e:
                 print(f"Error processing assignment: {e}")
                 print(f"Assignment data: {ast.dump(asign)}")

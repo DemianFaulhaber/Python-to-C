@@ -53,12 +53,12 @@ class expTranslator:
                 print(f"Función {exp[0]} no soportada")
             else:
                 if exp[1] == 'const':
-                    translatedExps.append(f'printf("{exp[2]}");')
+                    translatedExps.append(f'printf("{exp[2]}\\n");')
                 elif exp[1] == 'var':
                     var_name = exp[2]
-                    var_type = vars_info.get(var_name, 'string') 
+                    var_type = vars_info.get(var_name, 'str') 
                     c_format = self.typesToCParameter.get(var_type, 's')
-                    translatedExps.append(f'printf("%{c_format}", {var_name});')
+                    translatedExps.append(f'printf("%{c_format}\\n", {var_name});')
         
         return translatedExps
         
